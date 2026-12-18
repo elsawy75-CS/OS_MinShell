@@ -1,0 +1,64 @@
+============================================================
+  CSE233 Assignment 3 - minishell Automated Test Log
+  Environment: Linux 6.12.117+ x86_64
+  Flex: flex 2.6.4
+  Bison: bison (GNU Bison) 3.8.2
+  GCC: gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+============================================================
+
+--- TEST 1: Empty lines, whitespace-only lines, comments, basic commands ---
+minishell> minishell> minishell> minishell> minishell> Hello from minishell
+minishell> arg1 arg2 arg3
+minishell> full path execution
+minishell> Exit code: 0
+
+--- TEST 2: Built-in commands (pwd, cd, error handling) ---
+minishell> /working_dir
+minishell> minishell> /tmp/minishell_test_alD06o
+minishell> minishell: cd: missing directory argument
+minishell> minishell: cd: /nonexistent_dir_12345: No such file or directory
+minishell> /tmp/minishell_test_alD06o
+minishell> Exit code: 0
+
+--- TEST 3: Environment variables and NAME=value assignment ---
+minishell> HOME is /home/spark
+minishell> UNDEF []
+minishell> minishell> Course is CSE233
+minishell> minishell> EMPTY []
+minishell> Exit code: 0
+
+--- TEST 4: I/O Redirection (>, >>, <, and missing input file) ---
+minishell> minishell> minishell> minishell> line1
+line2
+line3
+minishell> 3
+minishell> minishell> overwritten
+minishell> minishell: /tmp/minishell_test_alD06o/does_not_exist.txt: No such file or directory
+minishell> Exit code: 0
+
+--- TEST 5: Single Pipeline (cmd1 | cmd2) ---
+minishell> minishell> minishell> minishell> 3
+minishell> beta
+minishell> /working_dir
+minishell> Exit code: 0
+
+--- TEST 6: Invalid commands, syntax errors, and recovery ---
+minishell> minishell: nonexistentcommand123: command not found
+minishell> minishell: syntax error: syntax error
+minishell> minishell: syntax error: syntax error
+minishell> minishell: syntax error: syntax error
+minishell> recovered after syntax errors
+minishell> Exit code: 0
+
+--- TEST 7: Background execution (&) ---
+minishell> [background] pid 799
+minishell> after background launch
+minishell> Exit code: 0
+
+--- TEST 8: EOF (Ctrl-D) clean exit ---
+minishell> before EOF
+minishell> Exit code: 0
+
+============================================================
+  All test scenarios completed.
+============================================================
